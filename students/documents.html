@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OJTRACK - Documents</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#1f7a1f 60%,#ffffff 90%,#111111 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTAINER */
+.container{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+.header{
+  background:#1f7a1f;
+  color:white;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.back-btn{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  background:#111;
+  color:white;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.content{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* BOX */
+.box{
+  width:520px;
+  padding:35px;
+  border-radius:25px;
+  background:white;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  border:2px solid rgba(31,122,31,0.2);
+}
+
+h2{
+  text-align:center;
+  color:#1f7a1f;
+  margin-bottom:20px;
+}
+
+/* DOCUMENT CARD */
+.doc{
+  margin-bottom:15px;
+}
+
+.doc label{
+  font-weight:bold;
+  display:block;
+  margin-bottom:8px;
+}
+
+.file-box{
+  border:2px dashed #1f7a1f;
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  background:#fff;
+  position:relative;
+}
+
+.file-box:hover{
+  background:#eaffea;
+  transform:scale(1.02);
+}
+
+.file-name{
+  font-size:13px;
+  color:#333;
+  margin-top:5px;
+}
+
+.status{
+  font-size:12px;
+  color:orange;
+  margin-top:5px;
+}
+
+/* INPUT HIDE */
+input[type="file"]{
+  display:none;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#1f7a1f;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+  opacity:0.5;
+  transition:0.3s;
+}
+
+.btn.enabled{
+  opacity:1;
+  box-shadow:0 0 15px rgba(31,122,31,0.4);
+}
+
+.btn:disabled{
+  cursor:not-allowed;
+}
+
+.note{
+  text-align:center;
+  font-size:13px;
+  margin-top:10px;
+  color:#555;
+}
+
+.toast{
+  display:none;
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1000;
+  max-width:90%;
+  padding:14px 20px;
+  border-radius:14px;
+  font-weight:bold;
+  color:#fff;
+  background:rgba(31,122,31,0.95);
+  box-shadow:0 12px 30px rgba(0,0,0,0.22);
+  opacity:1;
+}
+
+.toast.error{
+  background:rgba(200,40,40,0.95);
+}
+
+@media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .container {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .header h1 {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+
+  .back-btn {
+    padding: 9px 14px;
+  }
+
+  .content {
+    padding: 18px 12px;
+  }
+
+  .box {
+    width: 100%;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .file-box {
+    overflow-wrap: anywhere;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<script>
+  window.location.replace('documents.php');
+</script>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Passing Documents</h1>
+  <button class="back-btn" onclick="window.location.href='Homepage.php'">Back</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="box">
+
+<h2>Upload Requirements</h2>
+
+<form id="uploadForm"
+      action="upload_documents.php"
+      method="POST"
+      enctype="multipart/form-data">
+
+  <input type="hidden" name="student_id" id="studentIdField">
+
+  <!-- REG -->
+  <div class="doc">
+    <label>Registration Form</label>
+    <label class="file-box">
+      Click to upload
+      <input type="file" name="reg_form" id="reg">
+      <div class="file-name" id="regName">No file chosen</div>
+      <div class="status" id="regStatus">Pending</div>
+    </label>
+  </div>
+
+  <!-- CV -->
+  <div class="doc">
+    <label>Resume / CV</label>
+    <label class="file-box">
+      Click to upload
+      <input type="file" name="cv" id="cv">
+      <div class="file-name" id="cvName">No file chosen</div>
+      <div class="status" id="cvStatus">Pending</div>
+    </label>
+  </div>
+
+  <!-- MOU -->
+  <div class="doc">
+    <label>MOU</label>
+    <label class="file-box">
+      Click to upload
+      <input type="file" name="mou" id="mou">
+      <div class="file-name" id="mouName">No file chosen</div>
+      <div class="status" id="mouStatus">Pending</div>
+    </label>
+  </div>
+
+  <!-- ENDORSEMENT -->
+  <div class="doc">
+    <label>Endorsement Letter</label>
+    <label class="file-box">
+      Click to upload
+      <input type="file" name="endorsement" id="endorsement">
+      <div class="file-name" id="endorsementName">No file chosen</div>
+      <div class="status" id="endorsementStatus">Pending</div>
+    </label>
+  </div>
+
+  <button type="submit" class="btn" id="deployBtn" disabled>
+    Upload Documents
+  </button>
+
+  <div class="note">Preparing upload...</div>
+  <div class="toast" id="toast"></div>
+</form>
+
+</div>
+
+</div>
+</div>
+
+<script>
+const docs = ["reg","cv","mou","endorsement"];
+const btn = document.getElementById("deployBtn");
+const note = document.querySelector(".note");
+const studentFromStorage = localStorage.getItem("student_id");
+const studentFromSession = sessionStorage.getItem("student_id");
+const urlParams = new URLSearchParams(window.location.search);
+const studentFromUrl = urlParams.get("student_id");
+let student = studentFromStorage || studentFromSession || studentFromUrl || '';
+
+if (student === 'null' || student === 'undefined') {
+  student = '';
+  localStorage.removeItem('student_id');
+}
+
+if (!studentFromStorage && studentFromUrl) {
+  localStorage.setItem("student_id", studentFromUrl);
+}
+
+if (!studentFromStorage && studentFromSession) {
+  localStorage.setItem("student_id", studentFromSession);
+}
+
+function showToast(message, success = true) {
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.className = success ? "toast" : "toast error";
+  toast.style.display = "block";
+  toast.style.opacity = "1";
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 500);
+  }, 3200);
+}
+
+function updateStudentNote() {
+  if (!student) {
+    note.innerText = "Student session not found. Please login or use the student dashboard.";
+    btn.disabled = true;
+    btn.classList.remove("enabled");
+  } else {
+    note.innerText = "Please upload all required documents before submission.";
+  }
+}
+
+function setStudentId() {
+  if (student) {
+    document.getElementById("studentIdField").value = student;
+  }
+}
+
+function showStatusFromQuery() {
+  const status = urlParams.get("status");
+  if (!status) return;
+  if (status === "ok") {
+    showToast("Documents uploaded successfully.");
+  } else if (status === "missing_student") {
+    showToast("Student session missing. Please login again.", false);
+  } else if (status === "error") {
+    showToast("Upload failed. Please try again.", false);
+  }
+  urlParams.delete("status");
+  const newUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "");
+  window.history.replaceState({}, "", newUrl);
+}
+
+document.getElementById('uploadForm').addEventListener('submit', function(e){
+  if(!student){
+    alert('No student session found. Please login first.');
+    e.preventDefault();
+    return false;
+  }
+  setStudentId();
+});
+
+window.onload = function(){
+  setStudentId();
+  updateStudentNote();
+  showStatusFromQuery();
+  docs.forEach(id => {
+    if (!student) return;
+    let saved = localStorage.getItem(student + "_" + id);
+    if(saved){
+      document.getElementById(id + "Name").innerText = saved;
+      document.getElementById(id + "Status").innerText = "Uploaded ✔";
+      document.getElementById(id + "Status").style.color = "green";
+    }
+  });
+  checkAll();
+};
+
+docs.forEach(id => {
+  document.getElementById(id).addEventListener("change", function(){
+    if (!student) {
+      alert("Please login before uploading documents.");
+      this.value = "";
+      return;
+    }
+    if (!this.files || !this.files[0]) return;
+    let fileName = this.files[0].name;
+    document.getElementById(id + "Name").innerText = fileName;
+    document.getElementById(id + "Status").innerText = "Uploaded ✔";
+    document.getElementById(id + "Status").style.color = "green";
+    localStorage.setItem(student + "_" + id, fileName);
+    checkAll();
+  });
+});
+
+function checkAll(){
+  let complete = true;
+  if (!student) complete = false;
+  docs.forEach(id => {
+    if(!localStorage.getItem(student + "_" + id)) complete = false;
+  });
+  if(complete){
+    btn.disabled = false;
+    btn.classList.add("enabled");
+    localStorage.setItem(student + "_docsComplete", "true");
+  } else {
+    btn.disabled = true;
+    btn.classList.remove("enabled");
+    localStorage.removeItem(student + "_docsComplete");
+  }
+}
+</script>
+</body>
+</html>

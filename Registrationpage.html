@@ -1,0 +1,724 @@
+<!-- registration.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OJTRACK Registration</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(
+        135deg,
+        #1f7a1f 60%,
+        #ffffff 90%,
+        #111111 100%
+      );
+      overflow:hidden;
+    }
+
+    .container{
+      width:950px;
+      height:620px;
+      background:#ffffff;
+      border-radius:20px;
+      overflow:hidden;
+      display:flex;
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+      animation:slideContainer 1s ease;
+    }
+
+    /* ANIMATION */
+
+    @keyframes slideContainer{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes slideRight{
+      from{
+        opacity:0;
+        transform:translateX(100px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    /* LEFT SIDE */
+
+    .left-side{
+      width:50%;
+      background:#1f7a1f;
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      text-align:center;
+    }
+
+    .registration-logo{
+      position:relative;
+      z-index:1;
+      display:grid;
+      place-items:center;
+      width:138px;
+      height:138px;
+      margin-bottom:20px;
+      border:1px solid rgba(255,255,255,.78);
+      border-radius:50%;
+      background:linear-gradient(145deg,#ffffff,#eff8ef);
+      box-shadow:0 16px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.95);
+      transition:transform .28s ease,box-shadow .28s ease;
+    }
+
+    .registration-logo::before{
+      content:"";
+      position:absolute;
+      inset:-8px;
+      z-index:-1;
+      border:1px solid rgba(255,255,255,.38);
+      border-radius:inherit;
+      transition:inset .28s ease,border-color .28s ease;
+    }
+
+    .registration-logo img{
+      display:block;
+      width:100%;
+      height:100%;
+      padding:7px;
+      object-fit:contain;
+      border-radius:inherit;
+    }
+
+    .registration-logo:hover{
+      transform:translateY(-5px) scale(1.04) rotate(-1deg);
+      box-shadow:0 22px 42px rgba(0,0,0,.25),0 0 24px rgba(255,255,255,.18);
+    }
+
+    .registration-logo:hover::before{
+      inset:-13px;
+      border-color:rgba(255,255,255,.65);
+    }
+
+    .registration-logo:focus-visible{
+      outline:3px solid #d9fdd9;
+      outline-offset:8px;
+    }
+
+    .registration-logo:active{
+      transform:translateY(-1px) scale(.98);
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .registration-logo,
+      .registration-logo::before{
+        transition:none;
+      }
+    }
+
+    .left-side h1{
+      font-size:40px;
+      margin-bottom:15px;
+    }
+
+    .left-side p{
+      font-size:16px;
+      line-height:1.7;
+      opacity:0.9;
+    }
+
+    /* RIGHT SIDE */
+
+    .right-side{
+      width:50%;
+      background:#ffffff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      overflow:hidden;
+    }
+
+    .register-box{
+      width:100%;
+      max-width:360px;
+      max-height:500px;
+      overflow-y:auto;
+      padding-right:10px;
+
+      animation:slideRight 1s ease;
+    }
+
+    /* CUSTOM SCROLLBAR */
+
+    .register-box::-webkit-scrollbar{
+      width:8px;
+    }
+
+    .register-box::-webkit-scrollbar-thumb{
+      background:#1f7a1f;
+      border-radius:10px;
+    }
+
+    .register-box::-webkit-scrollbar-track{
+      background:#f1f1f1;
+    }
+
+    .register-box h2{
+      text-align:center;
+      font-size:32px;
+      color:#111111;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#666;
+      margin-bottom:25px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .profile-group{
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      text-align:left;
+    }
+
+    .profile-group > label:first-child{
+      width:100%;
+      text-align:left;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+      color:#111111;
+    }
+
+    .input-group input,
+    .input-group select{
+      width:100%;
+      padding:14px;
+      border:2px solid #dcdcdc;
+      border-radius:10px;
+      outline:none;
+      font-size:15px;
+      transition:0.3s;
+      background:white;
+    }
+
+    .input-group input[type="file"]{
+      padding:10px;
+      background:#f9f9f9;
+    }
+
+    .custom-option-input[hidden]{
+      display:none;
+    }
+
+    .profile-upload {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      margin:0 auto;
+      padding:12px;
+      position:relative;
+      cursor:pointer;
+      transition:0.3s ease;
+      text-align:center;
+      box-sizing:border-box;
+    }
+
+    .profile-upload:hover {
+      transform:translateY(-2px);
+    }
+
+    .profile-upload:focus-within .profile-preview {
+      box-shadow:0 0 0 4px rgba(31,122,31,0.22), 0 8px 20px rgba(31,122,31,0.12);
+    }
+
+    .profile-preview {
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #edf6ee, #dfeee0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      object-fit:cover;
+      color:#1f7a1f;
+      font-size:12px;
+      font-weight:bold;
+      text-align:center;
+      padding:10px;
+      margin:0 auto;
+      border:none;
+      transition:box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      box-shadow:0 8px 20px rgba(31,122,31,0.08);
+    }
+
+    .profile-preview.has-image {
+      box-shadow:0 0 0 5px #ffffff, 0 0 0 9px #1f7a1f, 0 0 0 12px rgba(31,122,31,0.2), 0 10px 26px rgba(20,82,20,0.28);
+    }
+
+    .profile-upload:focus-within .profile-preview.has-image {
+      box-shadow:0 0 0 5px #ffffff, 0 0 0 9px #1f7a1f, 0 0 0 12px rgba(31,122,31,0.2), 0 10px 26px rgba(20,82,20,0.28);
+    }
+
+    .profile-upload:hover .profile-preview {
+      transform:scale(1.03);
+    }
+
+    .profile-preview img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+    }
+
+    .profile-upload input {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0, 0, 0, 0);
+      white-space:nowrap;
+      border:0;
+    }
+
+    .profile-upload-label {
+      display:inline-block;
+      padding:9px 16px;
+      border-radius:999px;
+      background:#1f7a1f;
+      color:#fff;
+      font-size:13px;
+      font-weight:bold;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(31,122,31,0.18);
+      transition:background 0.2s ease, transform 0.2s ease;
+    }
+
+    .profile-upload:hover .profile-upload-label {
+      background:#145214;
+      transform:translateY(-1px);
+    }
+
+    .profile-upload-hint {
+      color:#777;
+      font-size:12px;
+      font-weight:normal;
+      text-align:center;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus{
+      border-color:#1f7a1f;
+      box-shadow:0 0 10px rgba(31,122,31,0.2);
+    }
+
+    #contactNumber.contact-invalid,
+    #contactNumber.contact-invalid:focus{
+      border-color:#d93025;
+      box-shadow:0 0 0 3px rgba(217,48,37,0.16);
+    }
+
+    #emailAddress.email-invalid,
+    #emailAddress.email-invalid:focus{
+      border-color:#d93025;
+      box-shadow:0 0 0 3px rgba(217,48,37,0.16);
+    }
+
+    #confirmPassword.password-invalid,
+    #confirmPassword.password-invalid:focus{
+      border-color:#d93025;
+      box-shadow:0 0 0 3px rgba(217,48,37,0.16);
+    }
+
+    #confirmPassword.password-valid,
+    #confirmPassword.password-valid:focus{
+      border-color:#1f7a1f;
+      box-shadow:0 0 0 3px rgba(31,122,31,0.14);
+    }
+
+    .help-text{
+      display:block;
+      font-size:12px;
+      color:#666;
+      margin-top:6px;
+    }
+
+    .contact-error{
+      display:none;
+      color:#d93025;
+      font-size:12px;
+      margin-top:6px;
+    }
+
+    .error-message{
+      color:#d93025;
+      font-size:12px;
+      margin-top:6px;
+      display:none;
+    }
+/* AVATAR SECTION */
+
+.avatar-container{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:10px;
+}
+
+.avatar-option{
+  cursor:pointer;
+  position:relative;
+}
+
+.avatar-option input{
+  display:none;
+}
+
+.avatar-option img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:3px solid transparent;
+  transition:0.3s;
+  object-fit:cover;
+}
+
+.avatar-option input:checked + img{
+  border-color:#1f7a1f;
+  transform:scale(1.08);
+  box-shadow:0 0 15px rgba(31,122,31,0.4);
+}
+
+.avatar-option img:hover{
+  transform:scale(1.05);
+}
+    .register-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#1f7a1f;
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .register-btn:hover{
+      background:#145214;
+      transform:translateY(-2px);
+    }
+
+    .extra-links{
+      margin-top:20px;
+      text-align:center;
+      font-size:14px;
+    }
+
+    .extra-links a{
+      color:#1f7a1f;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .extra-links a:hover{
+      text-decoration:underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      body{
+        overflow:auto;
+      }
+
+      .container{
+        width:95%;
+        height:auto;
+        flex-direction:column;
+        margin:20px 0;
+      }
+
+      .left-side,
+      .right-side{
+        width:100%;
+      }
+
+      .left-side{
+        min-height:300px;
+        padding:28px;
+      }
+
+      .registration-logo{
+        width:104px;
+        height:104px;
+        margin-bottom:14px;
+      }
+
+      .register-box{
+        max-height:none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-side">
+
+      <a class="registration-logo" href="index.php" aria-label="OJTRACK home">
+        <img src="OJTRACK Student Tracking Logo.png" alt="OJTRACK Student Tracking Logo">
+      </a>
+
+      <h1>OJTRACK SYSTEM</h1>
+
+      <p>
+        Create your student account to access
+        internship tracking, academic monitoring,
+        and OJT management services securely.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-side">
+
+      <div class="register-box">
+
+        <h2>Registration</h2>
+
+        <p class="subtitle">
+          Create your account with an email and password
+        </p>
+
+        <form action="register.php" method="POST" id="studentRegistrationForm" novalidate>
+          <input type="hidden" name="submit" value="1">
+
+          <div class="input-group">
+            <label for="emailAddress">Email Address</label>
+            <input
+              type="email"
+              name="email_address"
+              id="emailAddress"
+              placeholder="Enter your email address"
+              aria-describedby="emailError"
+              autocomplete="email"
+              required
+            >
+            <small class="help-text">Use an email address you can access for verification.</small>
+            <div id="emailError" class="error-message" aria-live="polite"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="registrationPassword">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="registrationPassword"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+            <small class="help-text">Use at least 8 characters.</small>
+          </div>
+
+          <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              name="confirm_password"
+              id="confirmPassword"
+              placeholder="Re-enter your password"
+              aria-describedby="passwordMatchMessage"
+              autocomplete="new-password"
+              required
+            >
+            <div id="passwordMatchMessage" class="error-message" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <div class="extra-links">
+          <p>
+            Already have an account?
+            <a href="main_login.php">Login Here</a>
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('emailAddress');
+    const emailError = document.getElementById('emailError');
+    const passwordInput = document.getElementById('registrationPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const passwordMatchMessage = document.getElementById('passwordMatchMessage');
+    const registrationForm = document.getElementById('studentRegistrationForm');
+    let emailTouched = false;
+    let confirmPasswordTouched = false;
+    let emailCheckRequest = 0;
+
+    function setEmailError(message) {
+      const hasError = message !== '';
+      emailError.textContent = message;
+      emailError.style.display = hasError ? 'block' : 'none';
+      emailInput.classList.toggle('email-invalid', hasError);
+      emailInput.setAttribute('aria-invalid', String(hasError));
+      emailInput.setCustomValidity(message);
+    }
+
+    function validatePasswordMatch(showMessage = confirmPasswordTouched) {
+      const hasConfirmation = confirmPasswordInput.value !== '';
+      const passwordsMatch = passwordInput.value === confirmPasswordInput.value;
+      const message = showMessage && hasConfirmation && !passwordsMatch
+        ? 'Passwords do not match.'
+        : '';
+
+      passwordMatchMessage.textContent = message || (
+        showMessage && hasConfirmation && passwordsMatch ? 'Passwords match.' : ''
+      );
+      passwordMatchMessage.style.display = passwordMatchMessage.textContent ? 'block' : 'none';
+      passwordMatchMessage.style.color = message ? '#d93025' : '#1f7a1f';
+      confirmPasswordInput.classList.toggle('password-invalid', Boolean(message));
+      confirmPasswordInput.classList.toggle(
+        'password-valid',
+        showMessage && hasConfirmation && passwordsMatch
+      );
+      confirmPasswordInput.setAttribute('aria-invalid', String(Boolean(message)));
+      confirmPasswordInput.setCustomValidity(message);
+      return hasConfirmation && passwordsMatch;
+    }
+
+    async function validateEmail(showError = emailTouched) {
+      const email = emailInput.value.trim().toLowerCase();
+      const requestId = ++emailCheckRequest;
+      emailInput.value = email;
+      emailInput.setCustomValidity('');
+
+      if (!email) {
+        setEmailError(showError ? 'Email is required.' : '');
+        return false;
+      }
+      if (!emailInput.validity.valid) {
+        setEmailError(showError ? 'Enter a valid email address.' : '');
+        return false;
+      }
+      if (!showError) return true;
+
+      setEmailError('');
+      try {
+        const response = await fetch(
+          'check_registration_email.php?email=' + encodeURIComponent(email),
+          {headers: {Accept: 'application/json'}, cache: 'no-store'}
+        );
+        if (!response.ok) throw new Error('Email availability check failed.');
+
+        const result = await response.json();
+        if (requestId !== emailCheckRequest || email !== emailInput.value.trim().toLowerCase()) {
+          return false;
+        }
+        if (!result.available) {
+          setEmailError('This email is already registered.');
+          return false;
+        }
+        setEmailError('');
+        return true;
+      } catch (error) {
+        if (requestId === emailCheckRequest) {
+          setEmailError('Unable to verify email availability. Please try again.');
+        }
+        return false;
+      }
+    }
+
+    emailInput.addEventListener('blur', function () {
+      emailTouched = true;
+      validateEmail(true);
+    });
+    emailInput.addEventListener('input', function () {
+      emailTouched = true;
+      validateEmail(true);
+    });
+    confirmPasswordInput.addEventListener('input', function () {
+      confirmPasswordTouched = true;
+      validatePasswordMatch(true);
+    });
+    passwordInput.addEventListener('input', function () {
+      if (confirmPasswordTouched) validatePasswordMatch(true);
+    });
+    registrationForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      emailTouched = true;
+      confirmPasswordTouched = true;
+      const isEmailAvailable = await validateEmail(true);
+      const passwordsMatch = validatePasswordMatch(true);
+      if (!isEmailAvailable || !passwordsMatch || !registrationForm.checkValidity()) {
+        if (!isEmailAvailable) emailInput.focus();
+        else if (!passwordsMatch) confirmPasswordInput.focus();
+        registrationForm.reportValidity();
+        return;
+      }
+      HTMLFormElement.prototype.submit.call(registrationForm);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    body.responsive-has-sidebar .main,
+    body.responsive-has-sidebar [class$="-main"] {
+        width: calc(100% - 230px) !important;
+        margin-left: 230px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body.responsive-has-sidebar {
+        display: block !important;
+    }
+
+    #superadmin-sidebar,
+    #sidebar,
+    #adviser-sidebar {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: 82vh !important;
+        padding: 12px 14px !important;
+        overflow-y: auto !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .14) !important;
+    }
+
+    body.responsive-has-sidebar .main,
+    body.responsive-has-sidebar [class$="-main"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        padding: clamp(14px, 4vw, 24px) !important;
+    }
+
+    .responsive-sidebar-toggle {
+        display: block;
+        width: 100%;
+        min-height: 42px;
+        margin: 0 0 10px;
+        padding: 9px 12px;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 9px;
+        color: #fff;
+        background: rgba(255, 255, 255, .12);
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .responsive-sidebar-toggle:focus-visible {
+        outline: 2px solid #d9fdd9;
+        outline-offset: 2px;
+    }
+
+    #superadmin-sidebar .superadmin-nav,
+    #sidebar .nav,
+    #adviser-sidebar .adviser-nav {
+        display: none !important;
+        max-height: 56vh;
+        overflow-y: auto;
+    }
+
+    #superadmin-sidebar.responsive-menu-open .superadmin-nav,
+    #sidebar.responsive-menu-open .nav,
+    #adviser-sidebar.responsive-menu-open .adviser-nav {
+        display: flex !important;
+    }
+
+    #superadmin-sidebar .superadmin-nav > a,
+    #superadmin-sidebar .superadmin-settings-toggle,
+    #sidebar .nav > a,
+    #sidebar .nav > button,
+    #sidebar .settings-toggle,
+    #sidebar .reports-toggle,
+    #sidebar .program-toggle,
+    #adviser-sidebar .adviser-nav > a,
+    #adviser-sidebar .adviser-settings-toggle {
+        min-height: 44px;
+    }
+
+    body.responsive-has-sidebar table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    body.responsive-has-sidebar input,
+    body.responsive-has-sidebar select,
+    body.responsive-has-sidebar textarea {
+        max-width: 100%;
+    }
+
+    body.responsive-has-sidebar .main > * {
+        min-width: 0;
+    }
+}
+
+@media (min-width: 769px) {
+    .responsive-sidebar-toggle {
+        display: none;
+    }
+}

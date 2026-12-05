@@ -1,0 +1,2 @@
+{"require":{"mongodb/mongodb":"^1.21",
+        "lbuchs/webauthn": "^2.2"}}
